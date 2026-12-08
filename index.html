@@ -388,6 +388,7 @@ function whenTag(n){if(n<0)return '<span class="when late">Retard '+(-n)+' j</sp
 function viewHome(){
  var r=rappels();
  var h='<div class="card"><h1>Tableau de bord</h1><button class="btn" data-a="new">+ Nouveau devis</button><button class="btn dark" data-a="locNew">+ Location</button><button class="btn sec" data-a="dispo">Machines libres ?</button></div>';
+ if(!syncCfg())h+='<div class="card" style="border-left:5px solid #c0392b"><h2>⚠ Synchro non activée sur cet appareil</h2><p class="small">Tes devis, locations et chiffres saisis sur tes autres appareils n’apparaissent pas ici tant que la synchro n’est pas configurée.'+(window.navigator.standalone?' L’icône de l’écran d’accueil a sa propre mémoire, séparée de Safari : il faut la configurer une fois.':'')+'</p><a class="btn" href="#reglages">Configurer la synchro</a></div>';
  h+=dashboard();
  h+='<div class="card"><h2>À faire</h2>';
  if(!r.length)h+='<p class="muted">Rien d’urgent. Les rappels apparaissent ici pour les devis signés ou en cours.</p>';
